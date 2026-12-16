@@ -90,6 +90,7 @@ port scan with banners, health checks, full LAN scan (8 devices in 8 s without p
 | AirScan | ✅ 17 networks, security warnings |
 | LinkMeter | ✅ live signal, link details, router latency over ICMP (7 ms), walk-mode vibration at the expected rate |
 | NetHealth checks | ✅ all checks run |
+| SpeedCheck (M-Lab NDT7) | ✅ 4.8 Mbit/s down, 3.6 up, 7 ms (Barcelona); finishes in the background after the watch returns to the watch face. From the PC: 647 / 632 Mbit/s |
 | PortProbe, router audit, tiles, complication, Wake-on-LAN, Pi-hole lab mode | not tested yet |
 | Phone flavor (Nothing Phone 1) | not tested yet |
 

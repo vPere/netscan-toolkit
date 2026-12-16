@@ -7,7 +7,7 @@
 param(
     [ValidateSet("wear", "phone")][string]$Device = "wear",
     [string]$Serial = "",
-    [string[]]$Apps = @("airscan", "linkmeter", "lanfinder", "portprobe", "nethealth")
+    [string[]]$Apps = @("airscan", "linkmeter", "lanfinder", "portprobe", "nethealth", "speedcheck")
 )
 $adb = Join-Path $env:LOCALAPPDATA "Android\Sdk\platform-tools\adb.exe"
 if (-not $Serial) {
@@ -23,7 +23,9 @@ if (-not $Serial) {
     }
 }
 Write-Host "Installing the $Device build on $Serial"
+$wearOnly = @("speedcheck")
 foreach ($a in $Apps) {
+    if ($Device -eq "phone" -and $wearOnly -contains $a) { continue }
     $apk = Join-Path $PSScriptRoot "$a\build\outputs\apk\$Device\debug\$a-$Device-debug.apk"
     if (-not (Test-Path $apk)) { Write-Warning "Missing $apk (run .\build.ps1 first)"; continue }
     Write-Host "  $a"

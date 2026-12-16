@@ -1,6 +1,6 @@
 # netscan-toolkit
 
-Five small Wi-Fi and network tools for **Wear OS watches and Android phones**. They need **no root**.
+Six small Wi-Fi and network tools for **Wear OS watches and Android phones**. They need **no root**.
 Each app does one job; all of them share one engine (`netcore`).
 
 | App | What it does | Watch extra |
@@ -10,6 +10,7 @@ Each app does one job; all of them share one engine (`netcore`).
 | **LanFinder** | Devices on your network: ICMP sweep, TCP knocks, mDNS, SSDP/UPnP, NetBIOS, reverse DNS, optional Pi-hole lab mode (MACs, makers). NEW-device badge, Wake-on-LAN, opens PortProbe | Tile |
 | **PortProbe** | Port scan of one device (quick or ~1100 ports) with service banners and TLS certificate names; router audit of UPnP port forwards and admin services | – |
 | **NetHealth** | Router latency, DNS, Pi-hole blocking, internet reachability, DNS bypass | Tile |
+| **SpeedCheck** *(watch only)* | Internet speed test on [M-Lab NDT7](https://www.measurementlab.net/tests/ndt/ndt7/): nearest server, 10 s download + 10 s upload, ping, history. Holds a Wi-Fi performance lock (watch power-save otherwise throttles it) and keeps running if the watch returns to the watch face | Tile |
 
 ## What works without root, and what doesn't
 
@@ -31,6 +32,7 @@ netcore/    shared engine (pure JVM where possible, unit-tested) + Android helpe
 wearkit/    base class for the watch tiles
 airscan/ linkmeter/ lanfinder/ portprobe/ nethealth/
             each with src/main (shared), src/wear (tile/complication, watch manifest), src/phone
+speedcheck/  watch-only, uses OkHttp for the NDT7 WebSocket
 build.ps1   Gradle wrapper with the JDK setup this machine needs
 install.ps1 installs the wear or phone APKs over adb
 ```
