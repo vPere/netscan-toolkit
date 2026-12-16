@@ -38,7 +38,8 @@ class Health(
         val dc = DnsClient(net)
         if (dns == null) add(Check("DNS", Level.BAD, "No DNS server on this network"))
         else {
-            val a = runCatching { dc.query(dns, "example.com", Dns.A, 2000) }.getOrNull()
+            // Up to 3 tries: a single lost UDP packet on weak Wi-Fi shouldn't read as "DNS is down".
+            val a = (1..3).firstNotNullOfOrNull { runCatching { dc.query(dns, "example.com", Dns.A, 2000) }.getOrNull() }
             val lvl = when {
                 a == null || a.addresses.isEmpty() -> Level.BAD
                 a.ms < 150 -> Level.GOOD
@@ -48,7 +49,7 @@ class Health(
 
             // 3. Ad blocking (Pi-hole)
             val blocked = DnsClient.BLOCK_TEST.count { d ->
-                runCatching { dc.query(dns, d, Dns.A, 1500) }.getOrNull()?.let { DnsClient.isBlocked(it) } == true
+                (1..2).firstNotNullOfOrNull { runCatching { dc.query(dns, d, Dns.A, 1500) }.getOrNull() }?.let { DnsClient.isBlocked(it) } == true
             }
             add(
                 if (blocked > 0) Check("Ad blocking", Level.GOOD, "Pi-hole is blocking ($blocked/${DnsClient.BLOCK_TEST.size} test domains)")

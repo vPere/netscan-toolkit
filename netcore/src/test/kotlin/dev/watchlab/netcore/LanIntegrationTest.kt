@@ -24,7 +24,6 @@ class LanIntegrationTest {
     private lateinit var net: NetBinder
     private val gateway = InetAddress.getByName("192.168.1.1")
     private val pihole = InetAddress.getByName("192.168.1.250")
-    private val iperf = InetAddress.getByName("192.168.1.252")
 
     @Before fun setUp() {
         assumeTrue("set NETAPPS_LAN=1 to run live LAN tests", System.getenv("NETAPPS_LAN") == "1")
@@ -38,19 +37,6 @@ class LanIntegrationTest {
             override fun open(url: URL): URLConnection = url.openConnection()
         }
         println("LAN address: ${lanIp.hostAddress}")
-    }
-
-    @Test fun iperf3Download() {
-        val r = Iperf3(net).run(iperf, seconds = 2, reverse = true)
-        println("iperf3 download: %.1f Mbit/s (%d bytes in %.2fs)".format(r.mbps, r.bytes, r.seconds))
-        assertTrue(r.mbps > 1)
-    }
-
-    @Test fun iperf3Upload() {
-        Thread.sleep(1500) // let the server finish the previous test
-        val r = Iperf3(net).run(iperf, seconds = 2, reverse = false)
-        println("iperf3 upload: %.1f Mbit/s (%d bytes in %.2fs)".format(r.mbps, r.bytes, r.seconds))
-        assertTrue(r.mbps > 1)
     }
 
     @Test fun dnsAndBlocking() {
@@ -116,11 +102,5 @@ class LanIntegrationTest {
         val checks = Health(net).run(gateway, pihole)
         checks.forEach { println("${it.level} ${it.name}: ${it.detail}") }
         println("overall: ${Health.overall(checks)}")
-    }
-
-    @Test fun internetDownload() {
-        val mbps = HttpSpeed.download(net, 10_000_000, 5.0)
-        println("Cloudflare download: %.1f Mbit/s".format(mbps))
-        assertTrue(mbps > 1)
     }
 }

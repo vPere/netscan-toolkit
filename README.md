@@ -9,12 +9,12 @@ Each app does one job; all of them share one engine (`netcore`).
 | **LinkMeter** | Your own connection: live signal graph, link speed, IP, router, DNS, router latency. Walk mode vibrates faster where the signal is stronger | Watch-face complication |
 | **LanFinder** | Devices on your network: ICMP sweep, TCP knocks, mDNS, SSDP/UPnP, NetBIOS, reverse DNS, optional Pi-hole lab mode (MACs, makers). NEW-device badge, Wake-on-LAN, opens PortProbe | Tile |
 | **PortProbe** | Port scan of one device (quick or ~1100 ports) with service banners and TLS certificate names; router audit of UPnP port forwards and admin services | – |
-| **NetHealth** | Router latency, DNS, Pi-hole blocking, internet reachability, DNS bypass; internet speed (Cloudflare) and LAN speed (iperf3 client) | Tile |
+| **NetHealth** | Router latency, DNS, Pi-hole blocking, internet reachability, DNS bypass | Tile |
 
 ## What works without root, and what doesn't
 
 Works: Wi-Fi scan results, connection info, ICMP echo through Android's unprivileged ping sockets, TCP connect scans,
-UDP discovery (mDNS, SSDP, NetBIOS), DNS, HTTP(S), iperf3 over TCP.
+UDP discovery (mDNS, SSDP, NetBIOS), DNS, HTTP(S).
 
 Doesn't: monitor mode or packet capture (no client lists, deauth detection or handshakes), raw sockets
 (no SYN scans or OS fingerprinting), other devices' MAC addresses (Android 10+ blocks the ARP table;

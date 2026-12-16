@@ -9,7 +9,7 @@ Five small Wi-Fi/network apps that need no root. Each one builds in two flavors 
 | **LinkMeter** | Your own connection: live signal graph, link speed, IP, router, DNS, router latency. Walk mode buzzes faster where the signal is stronger | Complication: signal (gauge or text) |
 | **LanFinder** | Devices on your network: ping sweep, port knocks, mDNS, UPnP, NetBIOS, reverse DNS, optional Pi-hole lab mode. NEW badge, Wake-on-LAN, opens PortProbe | Tile: devices online, new ones |
 | **PortProbe** | Port scan of one device (quick 39 / full ~1100 ports) with service banners; router audit (UPnP port forwards, admin services) | – |
-| **NetHealth** | Router latency, DNS, Pi-hole blocking, internet, DNS bypass; internet speed (Cloudflare) and LAN speed (iperf3 at 192.168.1.252) | Tile: overall status |
+| **NetHealth** | Router latency, DNS, Pi-hole blocking, internet, DNS bypass | Tile: overall status |
 
 
 ## Build
@@ -72,12 +72,12 @@ Watch logs while testing: `adb logcat -s Icmp netapps AndroidRuntime`.
 5. **Tiles.** After each app has run once, add the AirScan, LanFinder and NetHealth tiles. They show the last result; tapping opens the app.
 6. **LanFinder → PortProbe.** Open a device and tap *Port scan*: PortProbe should open on that address.
 7. **PortProbe → Router audit.** Should show UPnP ON and the mapping below.
-8. **NetHealth.** Checks run on open. Try *Internet* and *LAN* speed (the watch's Wi-Fi will be far slower than the PC's).
+8. **NetHealth.** Checks run on open.
 9. Repeat 1–8 on the phone with the phone APKs (no tiles/complication there).
 
 ## Test status
 
-**Engine, from a PC on the LAN (2026-12-16):** iperf3 client (673 Mbit/s down / 948 up), Cloudflare download,
+**Engine, from a PC on the LAN (2026-12-16):** Cloudflare download,
 Pi-hole DNS and blocking detection, reverse DNS, mDNS, SSDP/UPnP descriptions, UPnP router audit,
 port scan with banners, health checks, full LAN scan (8 devices in 8 s without ping). 13 unit tests pass.
 
@@ -90,9 +90,9 @@ port scan with banners, health checks, full LAN scan (8 devices in 8 s without p
 | AirScan | ✅ 17 networks, security warnings |
 | LinkMeter | ✅ live signal, link details, router latency over ICMP (7 ms), walk-mode vibration at the expected rate |
 | NetHealth checks | ✅ all checks run |
-| NetHealth LAN speed (iperf3) | ❌ download read 0 Mbit/s, then the upload couldn't connect to the server: **open issue** |
 | PortProbe, router audit, tiles, complication, Wake-on-LAN, Pi-hole lab mode | not tested yet |
 | Phone flavor (Nothing Phone 1) | not tested yet |
 
-Fixed after the watch test, not yet re-tested on the device: 30 s Wi-Fi timeout, a warm second ping pass for
-accurate RTTs (the first sweep's times include ARP lookups), and PCs running Spotify no longer show as speakers.
+Re-tested on the watch after fixes: the warm second ping pass gives real RTTs (router 17 ms instead of 308 ms);
+NetHealth's DNS check retries so one lost packet on weak Wi-Fi no longer reads as "DNS is down".
+The LAN (iperf3) and internet speed tests were removed: not needed on the watch.
