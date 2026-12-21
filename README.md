@@ -3,6 +3,12 @@
 Six small Wi-Fi and network tools for **Wear OS watches and Android phones**. They need **no root**.
 Each app does one job; all of them share one engine (`netcore`).
 
+<p align="center">
+  <img src="docs/screenshots/linkmeter.png" width="220" alt="LinkMeter on a OnePlus Watch 3: live signal strength">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/speedcheck.png" width="220" alt="SpeedCheck on a OnePlus Watch 3: ready to test">
+</p>
+
 | App | What it does | Watch extra |
 |---|---|---|
 | **AirScan** | Nearby Wi-Fi networks: signal, band, channel, security warnings (open, WEP, WPA1/TKIP, WPS), look-alike (evil-twin) alerts, channel crowding and best channel | Tile |
