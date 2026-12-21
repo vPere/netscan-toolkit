@@ -4,7 +4,9 @@ Six small Wi-Fi and network tools for **Wear OS watches and Android phones**. Th
 Each app does one job; all of them share one engine (`netcore`).
 
 <p align="center">
-  <img src="docs/screenshots/linkmeter.png" width="220" alt="LinkMeter on a OnePlus Watch 3: live signal strength">
+  <img src="docs/screenshots/lanfinder.png" width="220" alt="LanFinder on a OnePlus Watch 3: devices found on the network">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/airscan.png" width="220" alt="AirScan on a OnePlus Watch 3: nearby Wi-Fi networks">
   &nbsp;&nbsp;
   <img src="docs/screenshots/speedcheck.png" width="220" alt="SpeedCheck on a OnePlus Watch 3: ready to test">
 </p>
